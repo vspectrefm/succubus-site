@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Summoned a Succubus and She Got Fired</title>
+  <meta name="description" content="You summoned a succubus. She got fired. Now she's living in your apartment. A goofy supernatural romcom on OOC.ai.">
+  <meta name="theme-color" content="#702B4D">
+  <meta property="og:title" content="I Summoned a Succubus and She Got Fired">
+  <meta property="og:description" content="You summoned a succubus. She got fired. Now she's living in your apartment.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/promo/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/promo/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Spade-tailed scroll progress -->
+  <div class="tail-progress" aria-hidden="true"><div class="tail-progress__bar"><svg class="tail-progress__tip" viewBox="0 0 24 24"><path d="M12 2 C 6 8, 2 12, 6 17 C 8 19.5, 11 18.5, 12 16 C 13 18.5, 16 19.5, 18 17 C 22 12, 18 8, 12 2 Z" transform="rotate(90 12 12)"/></svg></div></div>
+
+  <header class="site-nav" id="top-nav">
+    <a class="site-nav__logo" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="horn" d="M10 30 C 4 20, 6 9, 13 4 C 11 12, 13 20, 18 26 Z"/><path class="horn" d="M30 30 C 36 20, 34 9, 27 4 C 29 12, 27 20, 22 26 Z"/><path class="heart" d="M20 36 C 10 29, 11 21, 16 21 C 18 21, 19.4 22.4, 20 24 C 20.6 22.4, 22 21, 24 21 C 29 21, 30 29, 20 36 Z"/></svg>
+      <span>Got Fired</span>
+    </a>
+    <button class="site-nav__toggle" aria-expanded="false" aria-controls="nav-links">
+      <span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav aria-label="Sections">
+      <ul id="nav-links" class="site-nav__links">
+        <li><a href="#premise">Premise</a></li>
+        <li><a href="#cast">Cast</a></li>
+        <li><a href="#skills">Skill tree</a></li>
+        <li><a href="#relationships">Relationships</a></li>
+        <li><a href="#locations">Places</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#play">Play</a></li>
+      </ul>
+    </nav>
+    <button class="calm-toggle" id="calm-toggle" aria-pressed="false" title="Turn off particles, cursor trail and other motion">
+      <span class="calm-toggle__dot" aria-hidden="true"></span><span class="calm-toggle__label">Calm mode</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ================================================= HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero__particles" aria-hidden="true"></canvas>
+      <div class="hero__speedlines" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__title-line hero__title-line--a">I Summoned</span>
+            <span class="hero__title-line hero__title-line--b">a Succubus</span>
+            <span class="hero__title-line hero__title-line--c">and She Got Fired</span>
+          </h1>
+          <p class="hero__hook" data-bind="meta.hook"></p>
+          <div class="hero__ctas">
+            <span class="play-slot" data-play="primary"></span>
+            <a class="btn btn--ghost" href="#cast">Meet Nyxie</a>
+          </div>
+          <p class="hero__tagline" data-bind="meta.tagline"></p>
+        </div>
+
+        <div class="hero__stage">
+          <svg class="summon-circle" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="186"/>
+            <circle cx="200" cy="200" r="160"/>
+            <polygon points="200,40 294,329 48,150 352,150 106,329"/>
+            <circle class="summon-circle__dots" cx="200" cy="200" r="173"/>
+          </svg>
+          <figure class="hero__panel" id="hero-panel">
+            <img class="hero__art" alt="Nyxie, slouched and unimpressed, in her oversized pink-striped hoodie." data-src-key="meta.heroArt" data-fallback-key="meta.heroArtFallback" data-placeholder="nyxie-hero">
+          </figure>
+
+          <div class="pink-slip" aria-label="Notice of termination">
+            <p class="pink-slip__head">Notice of termination</p>
+            <dl>
+              <div><dt>Employee</dt><dd>Nyxie</dd></div>
+              <div><dt>Position</dt><dd>Succubus</dd></div>
+              <div><dt>Reason</dt><dd>See attached (all of it)</dd></div>
+            </dl>
+            <p class="pink-slip__sig">V. Brimstone</p>
+          </div>
+          <div class="stamp" aria-hidden="true">Fired</div>
+
+          <span class="sticker sticker--a" aria-hidden="true">now living with you</span>
+          <span class="sticker sticker--b" aria-hidden="true">no refunds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= TICKER -->
+    <div class="ticker" aria-label="Notices">
+      <div class="ticker__track"></div>
+    </div>
+
+    <!-- ================================================= PREMISE -->
+    <section class="section premise" id="premise" aria-labelledby="premise-title">
+      <div class="wrap premise__grid">
+        <div class="premise__text panel panel--tilt-l">
+          <h2 class="section-title" id="premise-title">The situation</h2>
+          <div class="premise__synopsis" data-list="meta.synopsis"></div>
+        </div>
+        <ul class="premise__pillars" data-pillars></ul>
+      </div>
+    </section>
+
+    <!-- ================================================= CAST -->
+    <section class="section cast" id="cast" aria-labelledby="cast-title">
+      <div class="wrap">
+        <h2 class="section-title" id="cast-title">Meet the household (and everyone else)</h2>
+        <p class="section-lede">Open any card for the full profile.</p>
+        <div class="cast__featured" data-cast="featured"></div>
+        <h3 class="cast__sub">The neighbourhood</h3>
+        <div class="cast__support" data-cast="support"></div>
+      </div>
+    </section>
+
+    <!-- ================================================= SKILL TREE -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="halftone halftone--pink" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="section-title section-title--light" id="skills-title">Nyxie's absurd skill tree</h2>
+        <p class="section-lede section-lede--light">Very uneven. Click a skill to inspect it. One of them is broken.</p>
+        <div class="skilltree" data-skilltree></div>
+        <div class="skill-readout" aria-live="polite"><p class="skill-readout__name">Pick a skill</p><p class="skill-readout__text">Every one of these is real. None of them are on her CV.</p></div>
+      </div>
+    </section>
+
+    <!-- ================================================= RELATIONSHIPS -->
+    <section class="section relationships" id="relationships" aria-labelledby="rel-title">
+      <div class="wrap">
+        <h2 class="section-title" id="rel-title">Where this could go</h2>
+        <p class="section-lede">No mandatory route and no fixed ending. These are possibilities, not a menu.</p>
+        <div class="rel-board" data-relationships></div>
+      </div>
+    </section>
+
+    <!-- ================================================= LOCATIONS -->
+    <section class="section locations" id="locations" aria-labelledby="loc-title">
+      <div class="wrap">
+        <h2 class="section-title" id="loc-title">Around the block</h2>
+        <div class="loc-strip" data-locations></div>
+      </div>
+    </section>
+
+    <!-- ================================================= GALLERY -->
+    <section class="section gallery" id="gallery" aria-labelledby="gal-title">
+      <div class="wrap">
+        <h2 class="section-title section-title--light" id="gal-title">Gallery</h2>
+        <div class="gallery__controls">
+          <div class="gallery__tabs" role="tablist" aria-label="Gallery categories"></div>
+          <label class="spoiler-switch">
+            <input type="checkbox" id="spoiler-toggle">
+            <span class="spoiler-switch__track" aria-hidden="true"><span class="spoiler-switch__thumb"></span></span>
+            <span>Show romance spoilers</span>
+          </label>
+        </div>
+        <div class="gallery__grid" data-gallery></div>
+        <p class="gallery__empty" hidden>Nothing here yet. The art is still on its way.</p>
+      </div>
+    </section>
+
+    <!-- ================================================= PLAY CTA -->
+    <section class="section play" id="play" aria-label="Play the story">
+      <div class="wrap play__center">
+        <aside class="play__card panel panel--tilt-r">
+          <p class="play__card-hook" data-bind="meta.hook"></p>
+          <span class="play-slot" data-play="secondary"></span>
+          <p class="play__card-small" data-bind="meta.tagline"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__title">I Summoned a Succubus and She Got Fired</p>
+      <p data-bind="footer.credit"></p>
+      <p data-bind="footer.contentNote"></p>
+      <p class="site-footer__hint">Psst: try typing <kbd>rent</kbd> anywhere on the page.</p>
+    </div>
+  </footer>
+
+  <!-- Optional music player (only shown when content.js has music.src) -->
+  <div class="music" hidden>
+    <button class="music__btn" aria-pressed="false"><span class="sr-only">Play music</span><span class="music__icon" aria-hidden="true"></span></button>
+    <span class="music__title"></span>
+    <label class="music__vol"><span class="sr-only">Volume</span><input type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    <audio preload="none" loop></audio>
+  </div>
+
+  <!-- Cast profile dialog -->
+  <dialog class="profile" id="profile" aria-labelledby="profile-name">
+    <div class="profile__inner"></div>
+  </dialog>
+
+  <!-- Gallery lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Gallery viewer">
+    <button class="lightbox__close" data-close><span class="sr-only">Close</span>×</button>
+    <button class="lightbox__nav lightbox__nav--prev" data-prev><span class="sr-only">Previous image</span>‹</button>
+    <figure class="lightbox__figure"><div class="lightbox__media"></div><figcaption class="lightbox__caption"></figcaption></figure>
+    <button class="lightbox__nav lightbox__nav--next" data-next><span class="sr-only">Next image</span>›</button>
+  </dialog>
+
+  <!-- The blue screen -->
+  <div class="bsod" id="bsod" role="alertdialog" aria-modal="true" aria-labelledby="bsod-title" aria-describedby="bsod-desc" hidden tabindex="-1">
+    <div class="bsod__inner">
+      <p class="bsod__face" aria-hidden="true">:(</p>
+      <p class="bsod__title" id="bsod-title">Nyxie ran into a problem and needs to restart.</p>
+      <p id="bsod-desc">A sincere compliment was received and could not be processed. We're just collecting some feelings, and then we'll pretend this never happened.</p>
+      <p class="bsod__pct"><span data-pct>0</span>% complete</p>
+      <div class="bsod__meta">
+        <p>Stop code: GENUINE_AFFECTION_UNHANDLED</p>
+        <p>What failed: emotions.sys</p>
+      </div>
+      <button class="bsod__btn">Pretend it didn't happen</button>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-zone" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
