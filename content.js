@@ -19,7 +19,7 @@ window.SITE = {
 
     // [PENDING] Paste the real OOC.ai story URL here. While this is empty the
     // play buttons show "Link coming soon" and go nowhere — no fake link.
-    playUrl: "",
+    playUrl: "https://ooc.ai/story/6b1495a9115bd1dd5ba47e1d",
     playLabel: "Play on OOC.ai",
 
     // [PENDING] Optional poster/key art. Leave "" to use the hero Nyxie art.
