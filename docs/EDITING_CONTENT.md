@@ -22,12 +22,13 @@ Comments marked `[PENDING]` need an input from you. `[DRAFT]` marks copy taken f
 A list of short lines for the scrolling strip. Keep each one under about 45 characters.
 
 ## cast
-One object per character. Order sets display order. `featured: true` makes a large portrait card (Nyxie and Nina); the rest become landscape cards with a name band.
+One object per character. Order sets display order. `featured: true` makes a large portrait card (Kat, Nyxie, Nina); the rest become landscape cards with a name band. `lead: true` (Nyxie) makes the centre card larger, adds the "Main character" badge and puts it first on tablets and phones.
 
 | Field | Notes |
 |---|---|
 | `id` | Unique, lowercase |
 | `name`, `role`, `short` | Shown on the card |
+| `shortName` | Optional nickname used in the mood switcher heading ("Kat's moods") |
 | `color` | Placeholder background and profile art backdrop |
 | `image`, `alt` | Card and profile image, plus its description for screen readers |
 | `quote` | Optional speech bubble in the profile. Nyxie's and Owen's come from the bible's illustrative samples. |
@@ -44,7 +45,7 @@ One object per character. Order sets display order. `featured: true` makes a lar
 `pair` is two names; including `"You"` gives the card a pink highlight. `kind` is the small tag, `states` are the possibility chips (any containing "Romance" get plum), and `text` is the description. These are written as possibilities, not routes.
 
 ## locations
-`name`, `who` (list), `text`, and an optional `image`. Icons are assigned in order: couch, door, coffee, die, flame. Reordering locations reorders the icons too.
+`name`, `icon` (`couch`, `door`, `coffee`, `bread`, `die` or `flame`), `who` (list), `text`, and an optional `image`.
 
 ## gallery
 - `hidePending`: set to `true` for launch to hide tiles with no art.

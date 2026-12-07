@@ -425,7 +425,7 @@ kbd {
 .cast { background:
   linear-gradient(var(--cream), var(--cream)) padding-box;
 }
-.cast__featured { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 3.5vw, 2.8rem); margin-bottom: 4rem; }
+.cast__featured { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(1.2rem, 2.6vw, 2.2rem); margin-bottom: 4rem; align-items: start; }
 .cast__sub { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; margin-bottom: 1.5rem; }
 .cast__support { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.5rem, 3vw, 2.4rem); }
 
@@ -455,8 +455,17 @@ kbd {
 .card__role { font-weight: 800; color: var(--plum); margin: .2rem 0 .7rem; }
 .card__short { margin-bottom: 1rem; }
 .card__more { display: inline-flex; font-weight: 800; border-bottom: 3px solid var(--pink); }
-.card--featured:nth-child(1) { --tilt: -1deg; }
-.card--featured:nth-child(2) { --tilt: 1.2deg; margin-top: 2.5rem; }
+.card--featured { --tilt: 1.2deg; margin-top: 3rem; }
+.card--featured:first-child { --tilt: -1.2deg; }
+.card--lead { --tilt: -.6deg; margin-top: 0; z-index: 1; }
+.card--featured:not(.card--lead) .card__name { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+/* tablet: Nyxie across the top, the two love interests side by side below */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .cast__featured { grid-template-columns: 1fr 1fr; }
+  .card--lead { grid-column: 1 / -1; order: -1; }
+  .card--lead .card__art { aspect-ratio: 16 / 9; }
+  .card--featured:not(.card--lead) { margin-top: 0; }
+}
 .card__badge {
   position: absolute; top: 14px; left: -10px; z-index: 2;
   background: var(--pink); color: var(--ink); font-weight: 800; font-size: .85rem;
@@ -481,7 +490,8 @@ kbd {
 
 @media (max-width: 760px) {
   .cast__featured, .cast__support { grid-template-columns: 1fr; }
-  .card--featured:nth-child(2) { margin-top: 0; }
+  .card--featured { margin-top: 0; }
+  .card--lead { order: -1; }
 }
 
 /* missing-art placeholder */
@@ -710,7 +720,7 @@ dialog { color: var(--ink); }
   -webkit-mask-image: linear-gradient(90deg, #000, transparent 45%);
           mask-image: linear-gradient(90deg, #000, transparent 45%);
 }
-.loc-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; position: relative; }
+.loc-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; position: relative; }
 .loc {
   background: var(--paper); border: var(--line); border-radius: var(--radius); overflow: hidden;
   display: flex; flex-direction: column;

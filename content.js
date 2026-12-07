@@ -17,8 +17,7 @@ window.SITE = {
     tagline: "One summoning. Zero income. Your problem.",
     hook: "You summoned a succubus. She got fired. Now she's living in your apartment.",
 
-    // [PENDING] Paste the real OOC.ai story URL here. While this is empty the
-    // play buttons show "Link coming soon" and go nowhere — no fake link.
+    // OOC.ai story link. If emptied, the play buttons show "link coming soon".
     playUrl: "https://ooc.ai/story/6b1495a9115bd1dd5ba47e1d",
     playLabel: "Play on OOC.ai",
 
@@ -35,7 +34,7 @@ window.SITE = {
 
     synopsis: [
       "Meet Nyxie: an unemployed succubus with no idea how human society works, an impressive collection of useless skills, and a complete inability to accept a heartfelt compliment. She can give excellent relationship advice, pick locks for fun and explain why your love life is a disaster. Ask her to smile at a rude customer, however, and all bets are off.",
-      "Between a bewildered landlord, a shy cyber café barista, an unexpectedly accommodating hobby shop manager, an infernal ex-boss and an elderly neighbour with a spectacular past, life with Nyxie is anything but ordinary. Fall in love, become friends, help her find her feet, or enable the most chaotic roommate arrangement imaginable."
+      "Between a bewildered landlord, a shy cyber café barista, an intense albino baker, an unexpectedly accommodating hobby shop manager, an infernal ex-boss and an elderly neighbour with a spectacular past, life with Nyxie is anything but ordinary. Fall in love, become friends, help her find her feet, or enable the most chaotic roommate arrangement imaginable."
     ],
 
     // Three quick "what this is" stickers under the synopsis. [DRAFT]
@@ -55,7 +54,8 @@ window.SITE = {
     "Current income: zero",
     "Will not smile at rude customers",
     "Roommate status: indefinite",
-    "Excellent relationship advice, never self-applied"
+    "Excellent relationship advice, never self-applied",
+    "Bakery open early. The glare is free"
   ],
 
   /* -------------------------------------------------------------- cast */
@@ -63,8 +63,45 @@ window.SITE = {
   // overlay drawn in HTML/CSS (so no text needs baking into the images).
   cast: [
     {
+      id: "kat",
+      featured: true,
+      name: "Katherine Hartwick",
+      shortName: "Kat",
+      role: "Baker. Goes by Kat. Looks like she might fight you.",
+      color: "#8D8597",
+      image: "assets/cast/kat-hartwick.png",
+      imageShape: "portrait",
+      alt: "Katherine \"Kat\" Hartwick, an albino woman with silvery hair, red eyes, an intense expression and tattoos.",
+      short: "Silver hair, red eyes, tattoos everywhere and a stare that makes customers order faster. She runs a bakery because it's the one job she can do while staying relatively out of the sun. Under all that intensity, she's fiercely loyal and caring to the core.",
+      quote: "",
+      personality: [
+        "An intense face and an attitude to match.",
+        "Fiercely loyal. Once you're one of hers, that's it.",
+        "Deeply caring at her core, whatever her expression is doing."
+      ],
+      quirks: [
+        "Runs a bakery: the one job that keeps her mostly protected from sunlight.",
+        "Covered in tattoos, practically head to toe.",
+        // [DRAFT] Flavour line, not stated in the bible.
+        "Her glare is famous. Her pastries are better."
+      ],
+      relationships: [
+        // [DRAFT] Mirrors Nina's framing as an optional love interest.
+        { with: "You", text: "An optional romance in her own right. Getting past the glare is half the story." },
+        { with: "Nyxie", text: "Unfazed by each other in very different ways. Friends, sparring partners or more." },
+        { with: "Nina", text: "Protective of her almost immediately. Friendship, or maybe more." }
+      ],
+      emotionsFolder: "assets/kat/",
+      // [DRAFT] Proposed small set, like Nina's. Rename or trim freely.
+      emotions: [
+        { group: "Core", items: ["Intense", "Glaring", "Unimpressed", "Happy", "Flustered", "Determined", "Soft Smile"] },
+        { group: "Specials", items: ["Baking Focus", "Protective", "Fiercely Caring"] }
+      ]
+    },
+    {
       id: "nyxie",
       featured: true,
+      lead: true,
       name: "Nyxie",
       role: "Unemployed succubus. Your roommate now.",
       color: "#702B4D",
@@ -89,6 +126,7 @@ window.SITE = {
       relationships: [
         { with: "You", text: "Roommate first. Friend, partner or ongoing household emergency, depending on you." },
         { with: "Nina", text: "Swaps confidence lessons for internet lessons. Might become more." },
+        { with: "Kat", text: "Completely unbothered by the glare, which Kat finds unsettling. Friends, or more." },
         { with: "Mrs. Potts", text: "The first person to ask Eleanor about her life. Instant best friends." },
         { with: "Velra", text: "Former boss. Knows every one of Nyxie's professional failings by heart." }
       ],
@@ -131,7 +169,8 @@ window.SITE = {
       ],
       relationships: [
         { with: "You", text: "A friend, or an optional romance in her own right. Never a consolation prize." },
-        { with: "Nyxie", text: "Teaches her the internet; gets confidence coaching she did not ask for. Maybe more, if it gets there." }
+        { with: "Nyxie", text: "Teaches her the internet; gets confidence coaching she did not ask for. Maybe more, if it gets there." },
+        { with: "Kat", text: "Intimidated at first, then quietly glad to have her in her corner. Friends, or more." }
       ],
       emotionsFolder: "assets/nina/",
       emotions: [
@@ -278,7 +317,11 @@ window.SITE = {
   relationships: [
     { pair: ["You", "Nyxie"], kind: "Your roommate", states: ["Roommates", "Friends", "Romance"], text: "The heart of the story. Flirting barely registers with her. Holding her hand might take her offline for a while." },
     { pair: ["You", "Nina"], kind: "Optional", states: ["Friends", "Romance"], text: "A full romance in her own right, if that's where you go. Not a consolation prize." },
+    { pair: ["You", "Kat"], kind: "Optional", states: ["Friends", "Romance"], text: "Intense on the surface, fiercely loyal and caring underneath. Another full romance, if that's where it goes." },
     { pair: ["Nyxie", "Nina"], kind: "Develops in play", states: ["Friends", "Mentor & student", "Romance"], text: "Confidence lessons one way, internet lessons the other. Whether it turns into more depends on how things go." },
+    // [DRAFT] Kat pairings: wording proposed, adjust to taste.
+    { pair: ["Nyxie", "Kat"], kind: "Develops in play", states: ["Friends", "Sparring partners", "Romance"], text: "The shameless one and the intense one. Nyxie isn't intimidated by the glare; Kat isn't sure what to do about that. Could be friends, could be more." },
+    { pair: ["Kat", "Nina"], kind: "Develops in play", states: ["Friends", "Romance"], text: "Intense meets shy. Kat's protective streak and Nina's quiet nerve could make good friends, or something softer, depending on how things go." },
     { pair: ["Nyxie", "Mrs. Potts"], kind: "Platonic", states: ["Best friends"], text: "Two women who refuse to be what everyone assumes. Terrible influences on each other, in the best way." },
     { pair: ["Nyxie", "Owen"], kind: "Work", states: ["Boss", "Friend"], text: "The first job where being Nyxie is an asset." },
     { pair: ["Nyxie", "Graham"], kind: "Household", states: ["Tenancy dispute"], text: "Rules versus infernal logic, renewed monthly." },
@@ -287,12 +330,14 @@ window.SITE = {
 
   /* ------------------------------------------------------- locations */
   // image is optional; leave "" for a text-only card.
+  // icon: couch | door | coffee | bread | die | flame
   locations: [
-    { name: "Your apartment", who: ["Nyxie", "You"], image: "", text: "The domestic hub. One couch, now permanently a nest. One kitchen, now a crime scene of good intentions." },
-    { name: "The corridor", who: ["Graham", "Mrs. Potts"], image: "", text: "Where inspections happen, noise complaints are filed and the neighbour turns out to have a past." },
-    { name: "The cyber café", who: ["Nina"], image: "", text: "Down the street. Good coffee, quiet corners and the computer where Nyxie first discovers the internet." },
-    { name: "The hobby shop", who: ["Owen"], image: "", text: "Games, miniatures, dice and customers who enjoy being roasted. Possibly Nyxie's workplace." },
-    { name: "Velra's office", who: ["Velra"], image: "", text: "Hell, but make it a warm burgundy library. Bureaucratic, polished and always a little too warm." }
+    { name: "Your apartment", icon: "couch", who: ["Nyxie", "You"], image: "", text: "The domestic hub. One couch, now permanently a nest. One kitchen, now a crime scene of good intentions." },
+    { name: "The corridor", icon: "door", who: ["Graham", "Mrs. Potts"], image: "", text: "Where inspections happen, noise complaints are filed and the neighbour turns out to have a past." },
+    { name: "The cyber café", icon: "coffee", who: ["Nina"], image: "", text: "Down the street. Good coffee, quiet corners and the computer where Nyxie first discovers the internet." },
+    { name: "The bakery", icon: "bread", who: ["Kat"], image: "", text: "Kat's place. Warm bread, shaded windows and a baker who looks like she might fight you. She won't. Probably." },
+    { name: "The hobby shop", icon: "die", who: ["Owen"], image: "", text: "Games, miniatures, dice and customers who enjoy being roasted. Possibly Nyxie's workplace." },
+    { name: "Velra's office", icon: "flame", who: ["Velra"], image: "", text: "Hell, but make it a warm burgundy library. Bureaucratic, polished and always a little too warm." }
   ],
 
   /* --------------------------------------------------------- gallery */
@@ -311,17 +356,26 @@ window.SITE = {
 
       { slug: "nyxie-owen-hobby-shop", category: "Work & Hell", title: "Accidentally good employee", image: "assets/gallery/nyxie-owen-hobby-shop.png", alt: "Nyxie confidently helping a customer at the hobby shop while Owen watches proudly from the counter." },
       { slug: "nyxie-velra-deflated", category: "Work & Hell", title: "Visiting the old office", image: "assets/gallery/nyxie-velra-deflated.png", alt: "Velra, calm behind her desk, takes the wind out of Nyxie's sails with a single remark." },
+      // Kat CGs (supplied). Alt text written from filenames: check against the art.
+      { slug: "kat-red-eyed-glare", category: "Work & Hell", title: "The glare", image: "assets/gallery/kat-red-eyed-glare.png", alt: "Kat fixing someone with an intense red-eyed glare." },
+      { slug: "nyxie-kat-bakery-catastrophe", category: "Work & Hell", title: "Bakery catastrophe", image: "assets/gallery/nyxie-kat-bakery-catastrophe.png", alt: "Nyxie causing chaos in Kat's bakery while Kat looks on." },
       { slug: "job-interview-catastrophe", category: "Work & Hell", title: "Job interview catastrophe", image: "assets/gallery/job-interview-catastrophe.png", alt: "Nyxie answering an interview question with alarming honesty while the interviewer freezes." },
 
       { slug: "nyxie-nina-internet", category: "Friendship", title: "Welcome to the internet", image: "assets/gallery/nyxie-nina-internet.png", alt: "Nina explaining something on a café computer to a fascinated Nyxie." },
       { slug: "nyxie-nina-confidence", category: "Friendship", title: "Confidence coaching", image: "assets/gallery/nyxie-nina-confidence.png", alt: "Nyxie giving Nina an enthusiastic pep talk while Nina hides behind her hands." },
       { slug: "nyxie-nina-makeover", category: "Friendship", title: "The makeover", image: "assets/gallery/nyxie-nina-makeover.png", alt: "Nyxie presenting Nina in one of Nyxie's own outfits; Nina is mortified and clutching a cardigan." },
       { slug: "nyxie-mrs-potts-cool", category: "Friendship", title: "Ride or die", spoiler: true, image: "assets/gallery/nyxie-mrs-potts-cool.png", alt: "Nyxie and Mrs. Potts posing in leather jackets and sunglasses, looking extremely cool." },
+      { slug: "kat-nina-i-have-your-back", category: "Friendship", title: "I have your back", image: "assets/gallery/kat-nina-i-have-your-back.png", alt: "Kat standing up for Nina, protective and fierce." },
       { slug: "protective-nyxie", category: "Friendship", title: "Protective Nyxie", image: "assets/gallery/protective-nyxie.png", alt: "Nyxie stepping in front of someone she cares about, glaring." },
 
       { slug: "nyxie-nina-realization", category: "Romance", title: "Oh.", image: "assets/gallery/nyxie-nina-realization.png", alt: "Nyxie and Nina looking at each other, both realising they might be in love." },
       { slug: "nyxie-nina-kiss", category: "Romance", title: "Definitely", image: "assets/gallery/nyxie-nina-kiss.png", alt: "Nyxie and Nina sharing a mutual, romantic kiss." },
       { slug: "nyxie-player-romance", category: "Romance", title: "Nyxie, softly", image: "assets/gallery/nyxie-player-romance.png", alt: "A tender romantic moment between Nyxie and the player." },
+      { slug: "kat-player-romance", category: "Romance", title: "Kat, unguarded", image: "assets/gallery/kat-player-romance.png", alt: "A romantic moment between Kat and the player." },
+      { slug: "nyxie-kat-realization", category: "Romance", title: "Wait. Us?", image: "assets/gallery/nyxie-kat-realization.png", alt: "Nyxie and Kat realising they might be in love." },
+      { slug: "nyxie-kat-kiss", category: "Romance", title: "No more glaring", image: "assets/gallery/nyxie-kat-kiss.png", alt: "Nyxie and Kat sharing a romantic kiss." },
+      { slug: "kat-nina-realization", category: "Romance", title: "Oh. Her.", image: "assets/gallery/kat-nina-realization.png", alt: "Kat and Nina realising they might be in love." },
+      { slug: "kat-nina-kiss", category: "Romance", title: "Brave enough", image: "assets/gallery/kat-nina-kiss.png", alt: "Kat and Nina sharing a romantic kiss." },
       { slug: "nina-player-romance", category: "Romance", title: "Nina, brave", image: "assets/gallery/nina-player-romance.png", alt: "A romantic moment between Nina and the player." },
       { slug: "blue-screen-compliment", category: "Romance", title: "Blue screen", image: "assets/gallery/blue-screen-compliment.png", alt: "Nyxie frozen with hollow eyes after receiving a sincere compliment." },
       { slug: "unexpectedly-tender-moment", category: "Romance", title: "Unexpectedly tender", image: "assets/gallery/unexpectedly-tender-moment.png", alt: "A quiet, gentle moment with Nyxie." }

@@ -167,8 +167,8 @@
         isFeat ? el("p", { class: "card__role" }, c.role) : null,
         el("p", { class: "card__short" }, c.short),
         el("span", { class: "card__more", "aria-hidden": "true" }, "Open profile"));
-      const card = el("article", { class: `card ${isFeat ? "card--featured" : "card--support"}`, "data-reveal": "" , style: `--rv:${i % 2 ? 2 : -2}deg` },
-        i === 0 ? el("span", { class: "card__badge" }, "Main character") : null,
+      const card = el("article", { class: `card ${isFeat ? "card--featured" : "card--support"} ${c.lead ? "card--lead" : ""}`, "data-reveal": "" , style: `--rv:${i % 2 ? 2 : -2}deg` },
+        c.lead ? el("span", { class: "card__badge" }, "Main character") : null,
         art, body,
         el("button", { class: "card__open", "data-profile": c.id, "aria-label": `Open ${c.name}'s profile` }));
       (isFeat ? featured : support).append(card);
@@ -242,7 +242,7 @@
 
   /** Expression switcher. Looks for <emotionsFolder><slug>.png per mood. */
   function buildMoods(c, artBox) {
-    const box = el("div", { class: "moods" }, el("h3", { style: "margin-top:0" }, `${c.name.split(" ")[0]}'s moods`));
+    const box = el("div", { class: "moods" }, el("h3", { style: "margin-top:0" }, `${c.shortName || c.name.split(" ")[0]}'s moods`));
     const groups = el("div", { class: "moods__groups", role: "group", "aria-label": "Mood groups" });
     const chips = el("div", { class: "moods__chips", role: "group", "aria-label": "Moods" });
     const status = el("p", { class: "sr-only", "aria-live": "polite" });
@@ -330,16 +330,18 @@
 
   /* ----------------------------------------------------------- locations */
   (() => {
-    const icons = [
-      { bg: "#FFD3E2", svg: '<svg viewBox="0 0 64 64"><path d="M8 34v14h48V34"/><path d="M12 34v-8a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v8"/><path d="M8 34a4 4 0 0 1 8 0v6h32v-6a4 4 0 0 1 8 0"/><path d="M12 48v5M52 48v5"/></svg>' },
-      { bg: "#A6AB91", svg: '<svg viewBox="0 0 64 64"><rect x="18" y="8" width="28" height="48" rx="2"/><circle cx="39" cy="33" r="2.5"/><path d="M26 18h12M26 24h12"/><path d="M10 56h44"/></svg>' },
-      { bg: "#E9C9A6", svg: '<svg viewBox="0 0 64 64"><path d="M12 24h34v14a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path d="M46 28h4a6 6 0 0 1 0 12h-5"/><path d="M22 8c-2 4 2 6 0 10M30 8c-2 4 2 6 0 10M38 8c-2 4 2 6 0 10"/></svg>' },
-      { bg: "#F4B544", svg: '<svg viewBox="0 0 64 64"><path d="M32 6l22 13v26L32 58 10 45V19z"/><path d="M32 6v20M10 19l22 7 22-7M32 26l-14 24h28z"/></svg>' },
-      { bg: "#C9667F", svg: '<svg viewBox="0 0 64 64"><path d="M32 58c-12 0-18-8-18-17 0-10 8-14 10-24 6 4 6 10 6 12 2-4 6-8 6-16 8 6 14 16 14 28 0 9-6 17-18 17z"/><path d="M32 58c-5 0-8-3-8-8 0-5 4-7 5-12 3 2 4 5 4 6 1-2 3-3 3-6 3 3 4 7 4 12 0 5-3 8-8 8z"/></svg>' },
-    ];
+    const icons = {
+      couch: { bg: "#FFD3E2", svg: '<svg viewBox="0 0 64 64"><path d="M8 34v14h48V34"/><path d="M12 34v-8a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v8"/><path d="M8 34a4 4 0 0 1 8 0v6h32v-6a4 4 0 0 1 8 0"/><path d="M12 48v5M52 48v5"/></svg>' },
+      door: { bg: "#A6AB91", svg: '<svg viewBox="0 0 64 64"><rect x="18" y="8" width="28" height="48" rx="2"/><circle cx="39" cy="33" r="2.5"/><path d="M26 18h12M26 24h12"/><path d="M10 56h44"/></svg>' },
+      coffee: { bg: "#E9C9A6", svg: '<svg viewBox="0 0 64 64"><path d="M12 24h34v14a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z"/><path d="M46 28h4a6 6 0 0 1 0 12h-5"/><path d="M22 8c-2 4 2 6 0 10M30 8c-2 4 2 6 0 10M38 8c-2 4 2 6 0 10"/></svg>' },
+      bread: { bg: "#D8CFE0", svg: '<svg viewBox="0 0 64 64"><path d="M10 30c0-9 10-14 22-14s22 5 22 14c0 3-2 5-5 5v15a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V35c-3 0-5-2-5-5z"/><path d="M24 26l4 6M32 24l4 7M40 26l3 5"/></svg>' },
+      die: { bg: "#F4B544", svg: '<svg viewBox="0 0 64 64"><path d="M32 6l22 13v26L32 58 10 45V19z"/><path d="M32 6v20M10 19l22 7 22-7M32 26l-14 24h28z"/></svg>' },
+      flame: { bg: "#C9667F", svg: '<svg viewBox="0 0 64 64"><path d="M32 58c-12 0-18-8-18-17 0-10 8-14 10-24 6 4 6 10 6 12 2-4 6-8 6-16 8 6 14 16 14 28 0 9-6 17-18 17z"/><path d="M32 58c-5 0-8-3-8-8 0-5 4-7 5-12 3 2 4 5 4 6 1-2 3-3 3-6 3 3 4 7 4 12 0 5-3 8-8 8z"/></svg>' },
+    };
+    const iconOrder = Object.keys(icons);
     const host = $("[data-locations]");
     (get("locations") || []).forEach((l, i) => {
-      const ic = icons[i % icons.length];
+      const ic = icons[l.icon] || icons[iconOrder[i % iconOrder.length]];
       const art = el("div", { class: "loc__art", style: `--loc:${ic.bg}`, html: ic.svg });
       art.firstChild.setAttribute("aria-hidden", "true");
       if (l.image) {

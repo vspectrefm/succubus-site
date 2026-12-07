@@ -13,9 +13,10 @@ content.js        ALL words, links and image paths. Edit this, not the HTML.
 assets/
   fonts/          Dela Gothic One + M PLUS Rounded 1c (SIL OFL, licences included)
   promo/          hero cut-out, social card, favicon
-  cast/           6 cast card images
+  cast/           7 cast card images
   nyxie/          Nyxie emotion modules (one PNG per mood)
   nina/           Nina emotion modules
+  kat/            Kat emotion modules
   gallery/        CGs
   locations/      optional location art
   audio/          optional music
@@ -48,11 +49,10 @@ Every image is optional. If a file is missing, the site shows a styled placehold
 
 ## Still to do before launch
 
-- [ ] `meta.playUrl` in content.js: the real OOC.ai link. Until then the play buttons say "link coming soon" and go nowhere.
-- [ ] Cast art (6), hero cut-out, social card: see docs/ASSET_GUIDE.md.
+- [ ] Cast art (7, including the new Kat portrait), hero cut-out, social card: see docs/ASSET_GUIDE.md.
 - [ ] Final Velra art with the horn/anatomy fix (the provisional one can go in now).
 - [ ] CGs. Set `gallery.hidePending: true` at launch to hide tiles without art.
-- [ ] Emotion modules (Nyxie 52, Nina 10). Corrected versions of the six flagged in the manifest.
+- [ ] Emotion modules (Nyxie 52, Nina 10, Kat 10 proposed). Corrected versions of the six flagged in the manifest.
 - [ ] Optional: music file → `music.src`.
 - [ ] Copy review. Lines marked `[DRAFT]` in content.js come from the brief and aren't locked canon, including the tagline and Nina's unspecified creative project.
 
